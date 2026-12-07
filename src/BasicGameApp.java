@@ -45,7 +45,7 @@ public class BasicGameApp implements Runnable {
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	private Astronaut astro;
+	private Coffeecapy astro;
 
 
    // Main method definition
@@ -66,8 +66,8 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
-		astro = new Astronaut(10,100);
+		astroPic = Toolkit.getDefaultToolkit().getImage("coffeecapy.png"); //load the picture
+		astro = new Coffeecapy(10,100);
 		backgroundPic = Toolkit.getDefaultToolkit().getImage("background.jpg"); //load the picture
 
 
