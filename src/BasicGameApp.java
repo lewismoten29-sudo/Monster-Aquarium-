@@ -42,10 +42,14 @@ public class BasicGameApp implements Runnable {
 	public BufferStrategy bufferStrategy;
 	public Image astroPic;
 	public Image backgroundPic;
+	public Image coffeePic;
+	public Image coffeeBeanPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
 	private Coffeecapy astro;
+	private coffee coffee1;
+	private coffeeBean coffeeBean1;
 
 
    // Main method definition
@@ -69,6 +73,10 @@ public class BasicGameApp implements Runnable {
 		astroPic = Toolkit.getDefaultToolkit().getImage("coffeecapy.png"); //load the picture
 		astro = new Coffeecapy(10,100);
 		backgroundPic = Toolkit.getDefaultToolkit().getImage("background.jpg"); //load the picture
+		coffeePic = Toolkit.getDefaultToolkit().getImage("coffee.png"); //load the picture
+		coffee1 = new coffee(50,100);
+		coffeeBeanPic = Toolkit.getDefaultToolkit().getImage("coffeeBean.png"); //load the picture
+		coffeeBean1 = new coffeeBean(20,20);
 
 
 
@@ -98,6 +106,10 @@ public class BasicGameApp implements Runnable {
 	{
       //calls the move( ) code in the objects
 		astro.move();
+		coffee1.move();
+		coffeeBean1.move();
+
+
 
 	}
 	
@@ -150,6 +162,10 @@ public class BasicGameApp implements Runnable {
       //draw the image of the astronaut
 		g.drawImage(backgroundPic, 0, 0, WIDTH, HEIGHT, null);
 		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
+		g.drawImage(coffeePic, coffee1.xpos, coffee1.ypos , coffee1.width, coffee1.height, null);
+		g.drawImage(coffeeBeanPic, coffeeBean1.xpos, coffeeBean1.ypos , coffeeBean1.width, coffeeBean1.height, null);
+
+
 
 		g.dispose();
 

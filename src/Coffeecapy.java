@@ -1,8 +1,4 @@
-import java.awt.*;
 
-/**
- * Created by chales on 11/6/2017.
- */
 public class Coffeecapy {
 
     //VARIABLE DECLARATION SECTION
@@ -28,8 +24,8 @@ public class Coffeecapy {
     public Coffeecapy(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =1;
-        dy =0;
+        dx =6;
+        dy =1;
         width = 60;
         height = 60;
         isAlive = true;
@@ -38,10 +34,28 @@ public class Coffeecapy {
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
+        bounce();
         xpos = xpos + dx;
         ypos = ypos + dy;
  
     }
+    public void bounce(){
+        if( xpos > 1000 ){
+            dx = -1 * (dx);
+        }
+
+        if(xpos < 0){
+            dx = -dx ;
+        }
+        if(ypos > 1000){
+            dy = -dy;
+        }
+        if(ypos < 0){
+            dy = -dy;
+        }
+
+
+    }//end of bounce method
 }
 
 
