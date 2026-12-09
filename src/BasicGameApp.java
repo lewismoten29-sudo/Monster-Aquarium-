@@ -40,16 +40,17 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
-	public Image astroPic;
+	public Image cappyPic;
 	public Image backgroundPic;
 	public Image coffeePic;
 	public Image coffeeBeanPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	private Coffeecapy astro;
+	private Coffeecapy cappy1;
 	private coffee coffee1;
 	private coffeeBean coffeeBean1;
+
 
 
    // Main method definition
@@ -70,8 +71,8 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		astroPic = Toolkit.getDefaultToolkit().getImage("coffeecapy.png"); //load the picture
-		astro = new Coffeecapy(10,100);
+		cappyPic = Toolkit.getDefaultToolkit().getImage("coffeecapy.png"); //load the picture
+		cappy1 = new Coffeecapy(10,100);
 		backgroundPic = Toolkit.getDefaultToolkit().getImage("background.jpg"); //load the picture
 		coffeePic = Toolkit.getDefaultToolkit().getImage("coffee.png"); //load the picture
 		coffee1 = new coffee(50,100);
@@ -85,8 +86,7 @@ public class BasicGameApp implements Runnable {
    
 //*******************************************************************************
 //User Method Section
-//
-// put your code to do things here.
+
 
    // main thread
    // this is the code that plays the game after you set things up
@@ -105,7 +105,7 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-		astro.move();
+		cappy1.move();
 		coffee1.move();
 		coffeeBean1.move();
 
@@ -159,9 +159,9 @@ public class BasicGameApp implements Runnable {
 		Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
-      //draw the image of the astronaut
+      //draw the image of the coffeecappy, the coffee cup, and the coffee bean
 		g.drawImage(backgroundPic, 0, 0, WIDTH, HEIGHT, null);
-		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
+		g.drawImage(cappyPic, cappy1.xpos, cappy1.ypos, cappy1.width, cappy1.height, null);
 		g.drawImage(coffeePic, coffee1.xpos, coffee1.ypos , coffee1.width, coffee1.height, null);
 		g.drawImage(coffeeBeanPic, coffeeBean1.xpos, coffeeBean1.ypos , coffeeBean1.width, coffeeBean1.height, null);
 

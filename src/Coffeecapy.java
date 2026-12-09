@@ -21,6 +21,7 @@ public class Coffeecapy {
 
     //This is a SECOND constructor that takes 3 parameters.  This allows us to specify the hero's name and position when we build it.
     // if you put in a String, an int and an int the program will use this constructor instead of the one above.
+    public int randNum;
     public Coffeecapy(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
@@ -29,8 +30,24 @@ public class Coffeecapy {
         width = 60;
         height = 60;
         isAlive = true;
+
  
     } // constructor
+
+    randNum = (int)(Math.random() * 2);
+    if (randNum == 0) { // if 0 -> then isDividing is true
+        dx = 3;
+    }
+
+
+    if (randNum == 1) {  // if 1 -> then isDividing is false
+        dx = 4;
+
+    }
+    if (randNum == 2) { // if 2 -> then isDividing is true
+       dx = 5;
+
+    }
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
