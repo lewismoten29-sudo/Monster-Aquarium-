@@ -1,3 +1,4 @@
+import java.awt.*;
 
 public class Coffeecapy {
 
@@ -10,7 +11,8 @@ public class Coffeecapy {
     public int dy;                    //the speed of the hero in the y direction
     public int width;
     public int height;
-    public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+    public boolean isAlive;
+    public Rectangle hitbox;//a boolean to denote if the hero is alive or dead.
 
 
     // METHOD DEFINITION SECTION
@@ -34,26 +36,30 @@ public class Coffeecapy {
  
     } // constructor
 
-    randNum = (int)(Math.random() * 2);
-    if (randNum == 0) { // if 0 -> then isDividing is true
-        dx = 3;
-    }
 
-
-    if (randNum == 1) {  // if 1 -> then isDividing is false
-        dx = 4;
-
-    }
-    if (randNum == 2) { // if 2 -> then isDividing is true
-       dx = 5;
-
-    }
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
     public void move() {
         bounce();
+        hitbox = new Rectangle(xpos,ypos,width, height);
+
         xpos = xpos + dx;
         ypos = ypos + dy;
+        randNum = (int)(Math.random() * 2);
+
+        if (randNum == 0) {
+            dx = 3;
+        }
+
+
+        if (randNum == 1) {
+            dx = 4;
+
+        }
+        if (randNum == 2) {
+            dx = 5;
+
+        }
  
     }
     public void bounce(){

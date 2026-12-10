@@ -111,8 +111,22 @@ public class BasicGameApp implements Runnable {
 
 
 
+
 	}
-	
+	//todo: make the crashing method
+	public void crashing(){
+		if (coffee1.hitbox.intersects(cappy1.hitbox)&& coffee1.isCrashing == false && cappy1.isAlive == true){
+			//bounce when the two objects hit one another
+			coffee1.dx = -coffee1.dx;
+			coffee1.dx = -(coffee1.dx);
+			coffee1.dy = -coffee1.dy;
+			coffee1.dy = -coffee1.dy;
+
+		}
+
+	}//end of crashing method
+
+
    //Pauses or sleeps the computer for the amount specified in milliseconds
    public void pause(int time ){
    		//sleep
