@@ -123,7 +123,9 @@ public class BasicGameApp implements Runnable {
 			coffee1.dy = -coffee1.dy;
 
 		}
-
+		if (!coffee1.hitbox.intersects(cappy1.hitbox)){	//if the coffee is not hitting the cappybara
+			coffee1.isCrashing = false;
+		}
 	}//end of crashing method
 
 

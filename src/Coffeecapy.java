@@ -27,8 +27,8 @@ public class Coffeecapy {
     public Coffeecapy(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
-        dx =6;
-        dy =1;
+        dx =randNum;
+        dy =randNum;
         width = 60;
         height = 60;
         isAlive = true;
