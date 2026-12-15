@@ -16,6 +16,7 @@ public class coffeeBean {
         public int height;
         public boolean isAlive; //a boolean to denote if the hero is alive or dead.
         public Rectangle hitbox;
+        public boolean isCrashing;
 
 
         // METHOD DEFINITION SECTION
@@ -34,17 +35,35 @@ public class coffeeBean {
             width = 60;
             height = 60;
             isAlive = true;
+            isCrashing = false;
 
         } // constructor
 
         //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
         public void move() {
+            bounce();
             xpos = xpos + dx;
             ypos = ypos + dy;
             hitbox = new Rectangle(xpos,ypos,width, height);
 
         }
+    public void bounce(){
+        if( xpos > 1000 ){
+            dx = -1 * (dx);
+        }
 
+        if(xpos < 0){
+            dx = -dx ;
+        }
+        if(ypos > 1000){
+            dy = -dy;
+        }
+        if(ypos < 0){
+            dy = -dy;
+        }
+
+
+    }//end of bounce method
 
 
 

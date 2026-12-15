@@ -13,6 +13,7 @@ public class Coffeecapy {
     public int height;
     public boolean isAlive;
     public Rectangle hitbox;//a boolean to denote if the hero is alive or dead.
+    public boolean isCrashing;
 
 
     // METHOD DEFINITION SECTION
@@ -32,7 +33,25 @@ public class Coffeecapy {
         width = 60;
         height = 60;
         isAlive = true;
+        isCrashing = false;
+        randNum = (int)(Math.random() * 3);
 
+        if (randNum == 0) {
+            dx = 30;
+            dy = 2;
+        }
+
+
+        if (randNum == 1) {
+            dx = 40;
+            dy = 2;
+
+        }
+        if (randNum == 2) {
+            dx = 50;
+            dy = 2;
+
+        }
  
     } // constructor
 
@@ -45,21 +64,7 @@ public class Coffeecapy {
 
         xpos = xpos + dx;
         ypos = ypos + dy;
-        randNum = (int)(Math.random() * 2);
 
-        if (randNum == 0) {
-            dx = 3;
-        }
-
-
-        if (randNum == 1) {
-            dx = 4;
-
-        }
-        if (randNum == 2) {
-            dx = 5;
-
-        }
  
     }
     public void bounce(){

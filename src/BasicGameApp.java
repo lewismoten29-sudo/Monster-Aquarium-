@@ -108,6 +108,7 @@ public class BasicGameApp implements Runnable {
 		cappy1.move();
 		coffee1.move();
 		coffeeBean1.move();
+		crashing();
 
 
 
@@ -116,15 +117,18 @@ public class BasicGameApp implements Runnable {
 	//todo: make the crashing method
 	public void crashing(){
 		if (coffee1.hitbox.intersects(cappy1.hitbox)&& coffee1.isCrashing == false && cappy1.isAlive == true){
-			//bounce when the two objects hit one another
-			coffee1.dx = -coffee1.dx;
-			coffee1.dx = -(coffee1.dx);
-			coffee1.dy = -coffee1.dy;
-			coffee1.dy = -coffee1.dy;
+
+			coffee1.height = coffee1.height + 10; //coffee increases when cappy and coffe intersect
+			coffee1.isCrashing = true;
+
 
 		}
 		if (!coffee1.hitbox.intersects(cappy1.hitbox)){	//if the coffee is not hitting the cappybara
 			coffee1.isCrashing = false;
+		}
+		if (coffeeBean1.hitbox.intersects(cappy1.hitbox)&& cappy1.isCrashing == false && cappy1.isAlive == true){
+			coffeeBean1.isAlive = false;
+
 		}
 	}//end of crashing method
 
