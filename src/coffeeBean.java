@@ -7,11 +7,11 @@ public class coffeeBean {
 
         //VARIABLE DECLARATION SECTION
         //Here's where you state which variables you are going to use.
-        public String name;                //holds the name of the hero
-        public int xpos;                //the x position
-        public int ypos;               //the y position
-        public int dx;                    //the speed of the hero in the x direction
-        public int dy;                    //the speed of the hero in the y direction
+        public String name;                //holds the name of the coffeebean
+        public int xpos;                   //the x position
+        public int ypos;                  //the y position
+        public int dx;                    //the speed of the coffeebean in the x direction
+        public int dy;                    //the speed of the coffeebean in the y direction
         public int width;
         public int height;
         public boolean isAlive; //a boolean to denote if the hero is alive or dead.
@@ -55,7 +55,7 @@ public class coffeeBean {
         if(xpos < 0){
             dx = -dx ;
         }
-        if(ypos > 1000){
+        if(ypos > 700){
             dy = -dy;
         }
         if(ypos < 0){

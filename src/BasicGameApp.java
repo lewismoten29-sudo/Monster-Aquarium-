@@ -117,17 +117,19 @@ public class BasicGameApp implements Runnable {
 	//todo: make the crashing method
 	public void crashing(){
 		if (coffee1.hitbox.intersects(cappy1.hitbox)&& coffee1.isCrashing == false && cappy1.isAlive == true){
-
-			coffee1.height = coffee1.height + 10; //coffee increases when cappy and coffe intersect
+			//the coffee height increase
+			coffee1.height = coffee1.height + 10; //coffee increases when cappy and coffee intersect
 			coffee1.isCrashing = true;
+
 
 
 		}
 		if (!coffee1.hitbox.intersects(cappy1.hitbox)){	//if the coffee is not hitting the cappybara
 			coffee1.isCrashing = false;
 		}
-		if (coffeeBean1.hitbox.intersects(cappy1.hitbox)&& cappy1.isCrashing == false && cappy1.isAlive == true){
+		if (coffeeBean1.hitbox.intersects(coffee1.hitbox)&& coffee1.isCrashing == false && coffee1.isAlive == true){
 			coffeeBean1.isAlive = false;
+			//todo: make one of the characters not appear
 
 		}
 		if (!coffee1.hitbox.intersects(coffeeBean1.hitbox)){	//if the coffee is not hitting the cappybara
@@ -135,7 +137,7 @@ public class BasicGameApp implements Runnable {
 		}
 		if (coffeeBean1.hitbox.intersects(coffee1.hitbox)&& coffee1.isCrashing == false && coffee1.isAlive == true) {
 			System.out.println("crash");
-			//bounce
+			//bounce when they hit one another
 			coffeeBean1.dx = -coffeeBean1.dx;
 			coffeeBean1.dx = -coffeeBean1.dx;
 			coffee1.dy = -coffee1.dy;

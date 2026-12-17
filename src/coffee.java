@@ -18,7 +18,7 @@ public class coffee {
         // METHOD DEFINITION SECTION
 
         // Constructor Definition
-        // A constructor builds the object when called and sets variable values.
+        // A constructor builds the object when called and sests variable values.
 
 
         //This is a SECOND constructor that takes 3 parameters.  This allows us to specify the hero's name and position when we build it.
@@ -26,8 +26,8 @@ public class coffee {
         public coffee(int pXpos, int pYpos) {
             xpos = pXpos;
             ypos = pYpos;
-            dx = 11;
-            dy = 10;
+            dx = 12;
+            dy = 4;
             width = 60;
             height = 60;
             isAlive = true;
@@ -38,10 +38,10 @@ public class coffee {
 
         //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
         public void move() {
+            hitbox = new Rectangle(xpos,ypos,width, height);
             warp();
             xpos = xpos + dx;
             ypos = ypos + dy;
-            hitbox = new Rectangle(xpos,ypos,width, height);
 
         }
         public void warp() {

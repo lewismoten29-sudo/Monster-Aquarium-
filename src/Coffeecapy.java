@@ -34,7 +34,7 @@ public class Coffeecapy {
         height = 60;
         isAlive = true;
         isCrashing = false;
-        randNum = (int)(Math.random() * 3);
+        randNum = (int)(Math.random() * 3); // makes 3 random number that make diffrent dy & dx
 
         if (randNum == 0) {
             dx = 30;
@@ -75,7 +75,7 @@ public class Coffeecapy {
         if(xpos < 0){
             dx = -dx ;
         }
-        if(ypos > 1000){
+        if(ypos > 700){
             dy = -dy;
         }
         if(ypos < 0){
