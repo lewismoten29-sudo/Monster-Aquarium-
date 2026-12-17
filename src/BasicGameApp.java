@@ -130,6 +130,17 @@ public class BasicGameApp implements Runnable {
 			coffeeBean1.isAlive = false;
 
 		}
+		if (!coffee1.hitbox.intersects(coffeeBean1.hitbox)){	//if the coffee is not hitting the cappybara
+
+		}
+		if (coffeeBean1.hitbox.intersects(coffee1.hitbox)&& coffee1.isCrashing == false && coffee1.isAlive == true) {
+			System.out.println("crash");
+			//bounce
+			coffeeBean1.dx = -coffeeBean1.dx;
+			coffeeBean1.dx = -coffeeBean1.dx;
+			coffee1.dy = -coffee1.dy;
+			coffee1.dy = -coffee1.dy;
+		}
 	}//end of crashing method
 
 
